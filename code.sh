@@ -16,7 +16,15 @@ function url_checker() {
 }
 
 function playlist_lister() {
-    yt-dlp -F $url &> formatlist.txt
+    read -p "Enter playlist start index (default is 1): " start_index
+    read -p "Enter playlist end index (default is last video): " end_index
+    if [[ -z "$start_index" ]]; then
+        start_index=1
+    fi
+    if [[ -z "$end_index" ]]; then
+        end_index=""
+    fi
+    yt-dlp -F --playlist-items "$start_index-$end_index" $url &> formatlist.txt
     grep -oE "https?://[^ ]+" formatlist.txt > links.txt
     grep "watch" links.txt > links.filtered.txt
     mv links.filtered.txt links.txt
