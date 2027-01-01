@@ -43,8 +43,6 @@ function playlist_download() {
     rm formatlist.txt links.txt formatcode.txt
 }
 
-
-
 function video_download() {
     echo "This msg from single video link"
     yt-dlp -F $url
@@ -52,7 +50,6 @@ function video_download() {
     read format_code
     yt-dlp -f "$format_code" --downloader aria2c $url
 }
-
 
 echo ""
 echo "YT-DLP Automation Script"
